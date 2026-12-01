@@ -173,6 +173,39 @@ The immutable MCP adapter 1.6.0 archive is
 The Biorouter-tag archive is
 [10.5281/zenodo.23818207](https://doi.org/10.5281/zenodo.23818207).
 
+## Provenance and credits
+
+Adapted from Folklore MCP by Helena Bioinformatics (Apache-2.0).
+
+The Baranzini Lab, University of California, San Francisco, rebuilt the Biorouter bridge for this fork.
+
+### Sources
+
+| Source | Version or commit | Licence | Credit and people | Use and what |
+| --- | --- | --- | --- | --- |
+| [Folklore MCP](https://github.com/helena-bioinformatics/folklore-mcp) | version 2.0.0 | Apache-2.0 | Helena Bioinformatics; people: Vladimir Mitev | bundled with changes: the Biorouter bridge (integrations/biorouter: its server, skill, manifest and locked dependencies) with the repository's LICENSE and NOTICE, rebuilt from upstream commit 37d425f8 at 8a70b160 in the fork Broccolito/folklore-mcp; the hosted service it forwards calls to is listed under data and services |
+| [FastMCP](https://github.com/PrefectHQ/fastmcp) | version 3.4.10 | Apache-2.0 | Jeremiah Lowin and Prefect | installed as a dependency: Python dependency: the MCP framework the bridge serves the hosted tools with |
+| [HTTPX](https://github.com/encode/httpx) | version 0.28.1 | BSD-3-Clause | Encode OSS Ltd | installed as a dependency: Python dependency: the HTTP client of the bridge's connection to the hosted service; FastMCP installs it |
+
+Changes for Biorouter: Helena Bioinformatics wrote the adapter and its Biorouter bridge; the Baranzini Lab rebuilt the bridge from upstream commit 37d425f8 at 8a70b160 in the fork Broccolito/folklore-mcp: it restored the public-input and professional-review instructions in the server and its skill, moved FastMCP from 3.4.2 to 3.4.10, made certifi 2026.10.23 and the MCP Python SDK 1.30.0 direct dependencies, updated other locked dependencies with published security fixes (Authlib, dnspython, joserfc, OpenTelemetry API, PyJWT), and set the version to 2.0.0+biorouter.1.
+
+### Data and services
+
+| Data or service | Kind | Provider | Terms | How it is used | Citation |
+| --- | --- | --- | --- | --- | --- |
+| [Folklore API by Helena Bioinformatics (api.helena.bio)](https://api.helena.bio) | service | Helena Bioinformatics | Helena Bioinformatics states access, not data terms: 11 public tools without a key, 18 more with a key from the person's Folklore account, one shared rate budget (docs/RATE_LIMITS.md), and automated variant classifications that support qualified professional review and are not patient diagnoses or treatment recommendations; no licence is stated for the returned data (Broccolito/folklore-mcp README at folklore-biorouter-v2.0.0+biorouter.1, read 2026-11-27) | read at run time | Helena Bioinformatics. Folklore Clinical Variant Interpretation MCP 2.0.0. doi:10.5281/zenodo.23991190 |
+| [The Folklore genetics literature corpus, drawn from PubMed](https://folklore.helena.bio) | dataset | Helena Bioinformatics (drawn from PubMed) | Helena Bioinformatics states no terms for the corpus as a whole (Broccolito/folklore-mcp README at folklore-biorouter-v2.0.0+biorouter.1, read 2026-11-27); the PubMed records it is drawn from keep NLM's terms: NLM public-domain search and metadata service; terms: https://www.ncbi.nlm.nih.gov/books/NBK25501/ (as BioMCP 0.9.3's source inventory records it, reviewed 2026-04-10) | read at run time |  |
+| [ClinVar assertions and population frequency evidence, as Folklore reports them](https://folklore.helena.bio) | service | National Center for Biotechnology Information (ClinVar), as Helena Bioinformatics' Folklore API reports it | NCBI public-domain submission archive; terms: https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/ (as BioMCP 0.9.3's source inventory records it, reviewed 2026-09-27) | read at run time |  |
+| [ClinGen Gene-Disease Validity, through the hosted service](https://clinicalgenome.org) | service | Clinical Genome Resource (ClinGen), through Helena Bioinformatics' hosted service | public ClinGen curation resources with publication and attribution expectations; terms: https://clinicalgenome.org/ (as BioMCP 0.9.3's source inventory records it, reviewed 2026-09-27) | read at run time |  |
+
+### Contributors
+
+- Wanjun Gu, Baranzini Lab, UCSF: rebuilt it for Biorouter
+
+The copyright lines and licences of the components above are in `NOTICE`.
+
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
+
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

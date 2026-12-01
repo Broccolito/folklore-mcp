@@ -6,3 +6,72 @@ This product includes software developed by Helena Bioinformatics.
 Folklore is a trademark of Helena Bioinformatics. The Apache License 2.0 does
 not grant permission to use Helena Bioinformatics trademarks except as required
 for reasonable and customary description of the origin of this software.
+
+Biorouter rebuild
+
+Adapted from Folklore MCP by Helena Bioinformatics (Apache-2.0). The Baranzini Lab,
+University of California, San Francisco, rebuilt the Biorouter bridge.
+
+This repository is the Baranzini Lab's fork of Folklore MCP,
+https://github.com/helena-bioinformatics/folklore-mcp, for Biorouter. The
+text above is Helena Bioinformatics' NOTICE, kept as it was published.
+Release 2.0.0+biorouter.1 (tag folklore-biorouter-v2.0.0+biorouter.1, commit
+8a70b16) rebuilds Helena Bioinformatics' Biorouter bridge from upstream
+commit 37d425f. The Baranzini Lab changed these files:
+
+* integrations/biorouter/src/folklore_biorouter/server.py and
+  integrations/biorouter/skills/folklore-clinical-variant-interpretation-mcp/SKILL.md:
+  restored the public-input and professional-review instructions;
+* integrations/biorouter/pyproject.toml and integrations/biorouter/uv.lock:
+  FastMCP 3.4.2 to 3.4.10, certifi 2026.10.23 and the MCP Python SDK 1.30.0
+  as direct dependencies, and other locked dependencies updated with
+  published security fixes;
+* integrations/biorouter/manifest.json, integrations/biorouter/README.md and
+  integrations/biorouter/src/folklore_biorouter/__init__.py: the version
+  2.0.0+biorouter.1, the fork's address and a note on the rebuild;
+* integrations/biorouter/tests/test_server.py and tests/test_distribution.py:
+  tests for the restored instructions and the new versions.
+
+The Baranzini Lab's changes:
+Copyright 2026 Baranzini Lab, University of California, San Francisco
+Licensed under the Apache License, Version 2.0.
+
+Helena Bioinformatics operates the hosted Folklore service the bridge
+forwards calls to.
+
+Citation
+
+Helena Bioinformatics asks users of Folklore Clinical Variant Interpretation
+MCP to cite it (CITATION.cff): Helena Bioinformatics. Folklore Clinical
+Variant Interpretation MCP 2.0.0. doi:10.5281/zenodo.23991190
+
+Components
+
+This extension copies from, bundles, launches or depends on the components
+below, as each one's first line says. Each keeps its own copyright and licence.
+
+* Folklore MCP, version 2.0.0, bundled with changes
+  https://github.com/helena-bioinformatics/folklore-mcp
+  Copyright 2026 Helena Bioinformatics
+  Licence: Apache-2.0
+  Credit: Helena Bioinformatics
+  the Biorouter bridge (integrations/biorouter: its server, skill, manifest and locked dependencies) with the repository's LICENSE and NOTICE, rebuilt from upstream commit 37d425f8 at 8a70b160 in the fork Broccolito/folklore-mcp; the hosted service it forwards calls to is listed under data and services
+
+* FastMCP, version 3.4.10, installed as a dependency
+  https://github.com/PrefectHQ/fastmcp
+  Copyright: no copyright line recorded
+  Licence: Apache-2.0
+  Credit: Jeremiah Lowin and Prefect
+  Python dependency: the MCP framework the bridge serves the hosted tools with
+
+* HTTPX, version 0.28.1, installed as a dependency
+  https://github.com/encode/httpx
+  Copyright © 2019, [Encode OSS Ltd](https://www.encode.io/).
+  Licence: BSD-3-Clause
+  Credit: Encode OSS Ltd
+  Python dependency: the HTTP client of the bridge's connection to the hosted service; FastMCP installs it
+
+Sources, data and services, and the people behind them: the "Provenance and
+credits" section of README.md.
+
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
